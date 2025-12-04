@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Lenguas Modernas · Clases de Inglés y Francés · Bogotá, Colombia</title>
+  <meta name="description" content="Clases creativas y didácticas de inglés y francés para todo público. Clases personalizadas, preparación de exámenes y tutorías prácticas." />
+  <style>
+    :root{
+      --bg: #0f1724;
+      --panel: #0f1b2d;
+      --muted: #98a0b3;
+      --ink: #eef2ff;
+      --accent: #7dd3fc;
+      --accent-2: #a78bfa;
+      --card: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      --glass: rgba(255,255,255,0.03);
+      --radius: 14px;
+      --maxw: 1100px;
+      --shadow: 0 6px 18px rgba(2,6,23,0.6);
+      --glass-border: rgba(255,255,255,0.04);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, sans-serif;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(122,86,255,0.06), transparent),
+                  radial-gradient(1000px 500px at 90% 90%, rgba(34,211,238,0.03), transparent),
+                  var(--bg);
+      color:var(--ink);
+      line-height:1.45;
+      padding-bottom:60px;
+    }
+
+    .container{max-width:var(--maxw);margin:0 auto;padding:28px;}
+    header{
+      position:sticky;top:0;z-index:40;
+      backdrop-filter: blur(6px);
+      background: linear-gradient(180deg, rgba(15,20,36,0.75), rgba(15,20,36,0.55));
+      border-bottom:1px solid var(--glass-border);
+    }
+    .nav{
+      display:flex;align-items:center;justify-content:space-between;
+      gap:16px;max-width:var(--maxw);margin:0 auto;padding:12px 20px;
+    }
+    .brand{display:flex;gap:12px;align-items:center;}
+    .logo{
+      width:48px;height:48px;border-radius:10px;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      box-shadow: 0 6px 18px rgba(124,58,237,0.18);
+      display:flex;align-items:center;justify-content:center;font-weight:700;color:#082032;font-size:18px;
+    }
+    .title{display:flex;flex-direction:column;line-height:1;}
+    .title .name{font-weight:700;font-size:15px;}
+    .title .sub{font-size:12px;color:var(--muted);}
+
+    nav ul{display:flex;gap:12px;list-style:none;padding:0;margin:0;}
+    nav a{color:var(--ink);text-decoration:none;padding:8px 10px;border-radius:8px;font-size:14px;}
+    nav a:hover{background:var(--glass);}
+    .menu-btn{display:none;background:transparent;border:0;color:var(--accent);padding:8px 10px;border-radius:8px;cursor:pointer;}
+
+    .cta-btn{
+      background:linear-gradient(90deg,var(--accent),var(--accent-2));
+      color:#041026;padding:10px 14px;border-radius:10px;border:0;
+      font-weight:700;cursor:pointer;
+    }
+    .secondary-btn{
+      background:transparent;border:1px solid var(--glass-border);
+      padding:8px 12px;border-radius:10px;color:var(--ink);cursor:pointer;
+    }
+
+    main{padding:36px 20px;}
+
+    /* HERO */
+    .hero{
+      display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-bottom:36px;
+    }
+    .badge{
+      display:inline-block;background:rgba(125,211,252,0.08);color:var(--accent);
+      padding:6px 10px;border-radius:999px;font-weight:700;font-size:13px;
+      border:1px solid rgba(125,211,252,0.08);
+    }
+    h1{font-size:34px;margin:12px 0 10px;}
+    p.lead{color:var(--muted);font-size:16px;margin:0 0 18px;max-width:60ch;}
+
+    .hero-ctas{display:flex;gap:12px;margin-top:8px;}
+    .card-hero{
+      background:var(--card);padding:18px;border-radius:16px;
+      border:1px solid var(--glass-border);box-shadow:var(--shadow);
+    }
+    .hero-image{
+      min-height:260px;border-radius:14px;
+      background:var(--card);
+      display:flex;flex-direction:column;gap:12px;padding:18px;
+    }
+    .hero-image p{color:var(--muted);font-size:14px;}
+
+    /* SERVICES */
+    #servicios{margin-top:18px;}
+    .grid-services{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:14px;}
+    .service{
+      background:var(--panel);padding:18px;border-radius:12px;border:1px solid var(--glass-border);
+      box-shadow:0 8px 20px rgba(2,6,23,0.5);
+    }
+    .service h4{margin:0 0 8px;}
+    .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+    .chip{
+      background:rgba(255,255,255,0.03);padding:6px 10px;border-radius:999px;
+      font-size:12px;color:var(--muted);
+    }
+
+    /* METODOLOGÍA */
+    #metodologia{margin-top:34px;}
+    .steps{
+      display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px;
+    }
+    .step{
+      background:var(--glass);padding:14px;border-radius:12px;
+      border:1px solid var(--glass-border);
+    }
+    .step h5{margin:0 0 6px;font-size:14px;}
+
+    /* CLIENTES */
+    #clientes{margin-top:34px;}
+    .clients-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;}
+    .logo-placeholder{
+      width:120px;height:48px;border-radius:8px;
+      background:rgba(255,255,255,0.03);
+      border:1px dashed rgba(255,255,255,0.08);
+      display:flex;align-items:center;justify-content:center;
+      color:var(--muted);font-weight:700;
+    }
+
+    /* FAQ */
+    details{
+      background:var(--panel);padding:12px;border-radius:10px;
+      border:1px solid var(--glass-border);margin-top:10px;
+    }
+    summary{font-weight:700;cursor:pointer;}
+    details p{color:var(--muted);margin-top:8px;font-size:14px;}
+
+    /* CONTACTO */
+    #contacto{margin-top:34px;}
+    .contact-grid{display:grid;grid-template-columns:1fr 320px;gap:18px;}
+    .contact-card{
+      background:var(--card);padding:18px;border-radius:12px;
+      border:1px solid var(--glass-border);
+    }
+    .small{font-size:13px;color:var(--muted);}
+
+    footer{
+      max-width:var(--maxw);margin:40px auto 80px;padding:16px 20px;
+      color:var(--muted);font-size:13px;
+    }
+
+    /* MODAL */
+    .modal-backdrop{
+      position:fixed;inset:0;background:rgba(2,6,23,0.6);
+      display:none;align-items:center;justify-content:center;
+      padding:20px;z-index:60;
+    }
+    .modal{
+      background:var(--card);border-radius:12px;padding:12px;
+      max-width:900px;width:100%;border:1px solid var(--glass-border);
+    }
+    .modal-head{
+      display:flex;justify-content:space-between;
+      padding:8px 12px;align-items:center;
+    }
+    .close{background:transparent;border:0;color:var(--muted);font-size:18px;cursor:pointer;}
+
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;}
+      .grid-services{grid-template-columns:repeat(2,1fr);}
+      .steps{grid-template-columns:repeat(2,1fr);}
+      nav ul{display:none;}
+      .menu-btn{display:inline-block;}
+    }
+    @media (max-width:520px){
+      .grid-services{grid-template-columns:1fr;}
+      .steps{grid-template-columns:1fr;}
+      h1{font-size:26px;}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand">
+      <div class="logo">LM</div>
+      <div class="title">
+        <span class="name">Lenguas Modernas · Inglés & Francés</span>
+        <span class="sub">Bogotá, Colombia · Enseñanza creativa</span>
+      </div>
+    </div>
+
+    <nav>
+      <button class="menu-btn" id="menuToggle">Menú ▾</button>
+      <ul id="navList">
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#metodologia">Metodología</a></li>
+        <li><a href="#clientes">Clientes</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+
+    <div style="display:flex;gap:10px;">
+      <button class="secondary-btn" id="contactModalOpen">Contactar</button>
+      <button class="cta-btn" id="heroContact">Reservar</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <span class="badge">Enseñanza · Online y presencial</span>
+      <h1>Enseño inglés y francés de forma creativa y didáctica</h1>
+      <p class="lead">Clases y recursos pensados para todo público. Metodología práctica, motivadora y centrada en tus objetivos.</p>
+
+      <div class="hero-ctas">
+        <button class="cta-btn" id="openContactModal">Agendar sesión</button>
+        <a href="#servicios" class="secondary-btn" style="text-decoration:none">Ver servicios</a>
+      </div>
+    </div>
+
+    <aside class="card-hero hero-image">
+      <h3>Clases para todas las edades</h3>
+      <p>Material multimedia, actividades dinámicas y acompañamiento continuo.</p>
+      <div style="display:flex;gap:8px;">
+        <div class="chip">Aprendizaje activo</div>
+        <div class="chip">Material original</div>
+        <div class="chip">Seguimiento</div>
+      </div>
+    </aside>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section id="servicios">
+    <h2>Servicios</h2>
+    <p class="small">Pensados para acompañarte en cada etapa del aprendizaje.</p>
+
+    <div class="grid-services">
+      <article class="service">
+        <h4>Clases personalizadas de inglés</h4>
+        <p class="small">Adaptadas a tu nivel: fluidez, comprensión y gramática.</p>
+        <div class="chips"><span class="chip">Conversación</span><span class="chip">Nivelación</span></div>
+      </article>
+
+      <article class="service">
+        <h4>Clases personalizadas de francés</h4>
+        <p class="small">Método comunicativo, práctico y progresivo.</p>
+        <div class="chips"><span class="chip">DELF/TCF</span><span class="chip">Pronunciación</span></div>
+      </article>
+
+      <article class="service">
+        <h4>Expresión oral guiada</h4>
+        <p class="small">Entrenamiento específico y feedback inmediato.</p>
+        <div class="chips"><span class="chip">Fluidez</span><span class="chip">Conversación</span></div>
+      </article>
+
+      <article class="service">
+        <h4>Preparación de exámenes</h4>
+        <p class="small">TOEFL, IELTS, DELF, DALF y más.</p>
+        <div class="chips"><span class="chip">Simulacros</span><span class="chip">Estrategias</span></div>
+      </article>
+
+      <article class="service">
+        <h4>Tutorías de gramática y escritura</h4>
+        <p class="small">Corrección guiada para mejorar tu redacción.</p>
+        <div class="chips"><span class="chip">Académico</span><span class="chip">Profesional</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- METODOLOGÍA -->
+  <section id="metodologia">
+    <h2>Cómo trabajo</h2>
+    <div class="steps">
+      <div class="step"><h5>1. Diagnóstico</h5><p>Evaluación inicial del nivel.</p></div>
+      <div class="step"><h5>2. Plan</h5><p>Ruta personalizada.</p></div>
+      <div class="step"><h5>3. Práctica</h5><p>Sesiones dinámicas.</p></div>
+      <div class="step"><h5>4. Seguimiento</h5><p>Ajustes según progreso.</p></div>
+    </div>
+  </section>
+
+  <!-- CLIENTES -->
+  <section id="clientes">
+    <h2>Experiencia</h2>
+    <p class="small">Acompaño a estudiantes, docentes y profesionales.</p>
+    <div class="clients-row">
+      <div class="logo-placeholder">Estudiantes</div>
+      <div class="logo-placeholder">Docentes</div>
+      <div class="logo-placeholder">Profesionales</div>
+      <div class="logo-placeholder">Instituciones</div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <h2>Preguntas frecuentes</h2>
+
+    <details>
+      <summary>¿Clases presenciales y online?</summary>
+      <p>Sí. En Bogotá presencial o desde cualquier lugar online.</p>
+    </details>
+
+    <details>
+      <summary>¿Incluyes material de apoyo?</summary>
+      <p>Sí, envío ejercicios y recursos entre clases.</p>
+    </details>
+
+    <details>
+      <summary>¿Cómo trabajas los exámenes?</summary>
+      <p>Con simulacros, técnicas y retroalimentación detallada.</p>
+    </details>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto">
+    <h2>Contacto</h2>
+    <div class="contact-card">
+      <p class="small">Completa el formulario para reservar una clase o solicitar información.</p>
+      <button class="cta-btn" id="openContactModal2">Abrir formulario</button>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © <span id="year"></span> Lenguas Modernas · Bogotá, Colombia
+</footer>
+
+<!-- MODAL -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>Formulario de contacto</h3>
+      <button class="close" id="closeModal">✕</button>
+    </div>
+
+    <div style="width:100%;height:520px;border-radius:8px;overflow:hidden;border:1px solid var(--glass-border);">
+      <iframe 
+        id="gformFrame"
+        src="https://docs.google.com/forms/d/e/1FAIpQLSdGi1k8eajMT6ZQDDwniuQ_QFr-IuM6f3RB-YiTiyq3Kj1wqw/viewform?embedded=true"
+        width="100%"
+        height="100%"
+        frameborder="0"
+        marginheight="0"
+        marginwidth="0"
+        style="border:0"
+      >
+        Cargando…
+      </iframe>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click', e=>{
+      const t = document.querySelector(a.getAttribute('href'));
+      if(t){ e.preventDefault(); t.scrollIntoView({behavior:'smooth'}); }
+    });
+  });
+
+  // Mobile menu
+  const menuBtn = document.getElementById('menuToggle');
+  const navList = document.getElementById('navList');
+  menuBtn.addEventListener('click', ()=> {
+    navList.style.display = navList.style.display === 'flex' ? '' : 'flex';
+  });
+
+  // Modal open/close
+  const backdrop = document.getElementById('modalBackdrop');
+  const openBtns = [
+    document.getElementById('openContactModal'),
+    document.getElementById('contactModalOpen'),
+    document.getElementById('heroContact'),
+    document.getElementById('openContactModal2')
+  ];
+  openBtns.forEach(b=> b && b.addEventListener('click', e=>{
+    e.preventDefault();
+    backdrop.style.display='flex';
+  }));
+  document.getElementById('closeModal').addEventListener('click', ()=>{
+    backdrop.style.display='none';
+  });
+  backdrop.addEventListener('click', e=>{
+    if(e.target===backdrop) backdrop.style.display='none';
+  });
+</script>
+
+</body>
+</html>
